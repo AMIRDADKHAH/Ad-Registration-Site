@@ -42,6 +42,9 @@ INSTALLED_APPS = [
 
     # django-cleanup
     'django_cleanup.apps.CleanupConfig',
+
+    # my apps
+    "home_app",
     
 ]
 
@@ -60,7 +63,9 @@ ROOT_URLCONF = 'Ad_Registration_Site.urls'
 TEMPLATES = [
     {
         'BACKEND': 'django.template.backends.django.DjangoTemplates',
-        'DIRS': [],
+        'DIRS': [
+            BASE_DIR / "templates"
+        ],
         'APP_DIRS': True,
         'OPTIONS': {
             'context_processors': [
@@ -110,7 +115,7 @@ AUTH_PASSWORD_VALIDATORS = [
 
 LANGUAGE_CODE = 'en-us'
 
-TIME_ZONE = 'UTC'
+TIME_ZONE = 'fa-ir'
 
 USE_I18N = True
 

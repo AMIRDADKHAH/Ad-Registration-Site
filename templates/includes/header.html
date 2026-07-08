@@ -1,0 +1,74 @@
+{% load static %}
+
+<header class="header-top">
+    <div class="right-section">
+        <a href="{% url 'home_app:home' %}" style="text-decoration: none;">
+            <button class="logo-AD"><span style="color: blue;">A</span><span
+                    style="color: rgb(192, 0, 0);">D</span></button>
+        </a>
+        <div class="v-line"></div>
+        <div style="height: 55px;">
+            <!-- <span>&#9650;</span> -->
+            <button onclick="change_opacity('hide-settings-category')" class="btn-category">دسته ها
+                <span>&#9660;</span></button>
+            <div class="hide-settings-category" id="hide-settings-category">
+                <div class="div-category">
+                    <button class="btn-category btn-in" onclick="change_opacity('1')">املاک</button>
+                    <span>&#62;</span>
+                </div>
+                <div class="div-category">
+                    <button class="btn-category btn-in" onclick="change_opacity('2')">املاک</button>
+                    <span>&#62;</span>
+                </div>
+                <div class="div-category">
+                    <button class="btn-category btn-in" onclick="change_opacity('3')">املاک</button>
+                    <span>&#62;</span>
+                </div>
+            </div>
+            <div>
+                <div class='under-category' id="1">
+                    <a href="">املاک</a>
+                </div>
+                <div class='under-category' id="2">
+                    <a href="">استخدامی</a>
+                </div>
+                <div class='under-category' id="3">
+                    <a href="">وسایل نقلیه</a>
+                </div>
+            </div>
+        </div>
+        <form action="search.php">
+            <input type="text" value="" name="q" placeholder="جستجو در  همه آگهی ها" class="search-input">
+        </form>
+    </div>
+
+    <div class="left-section">
+        <div style="height: 55px;">
+            <button onclick="change_opacity('hide-settings')" class="btn-profile">
+                <div style="background-color: white; border-radius: 30px;"><img src="{% static 'img/profile_user.webp' %}"
+                        class="img-profile"></div>
+                <span style="margin-right: 10px;">پروفایل من</span>
+            </button>
+            <!-- <div class="hide-settings" id="hide-settings">
+                        <a><span>5155555555521</span></a>
+                        <a href="logout.php"><span>خروج از حساب</span></a>
+                        <a href="my_ads.php"><span>آگهی های من</span></a>
+                    </div> -->
+            <div class="hide-settings" id="hide-settings">
+                <a href="login.php"><span>ورود به سایت</span></a>
+                <a href="register.php"><span>ثبت نام در سایت</span></a>
+            </div>
+        </div>
+
+        <div>
+            <a href="contact_us.php" class="contact-href">
+                <img src="{% static 'img/contact_img.webp' %}" alt="" class="img-contact">
+                <span>ارتباط با ما</span>
+            </a>
+        </div>
+
+        <a href="select_category.php" style="margin-left: 15px;">
+            <button class="btn-ad">ثبت آگهی</button>
+        </a>
+    </div>
+</header>

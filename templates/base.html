@@ -1,0 +1,33 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fa">
+
+<head>
+    <!-- Header Refrences -->
+    {% include 'includes/head_refrences.html' %}
+    <!-- Header Refrences End -->
+    <title>{% block title %} {% endblock %}</title>
+</head>
+<body>
+    <!-- Header -->
+    {% include 'includes/header.html' %}
+    <!-- Header End -->
+
+
+    
+    {% block content %}
+    {% endblock %}
+
+
+
+    <!-- Footer -->
+    {% include 'includes/footer.html' %}
+    <!-- Footer End -->
+
+
+    <!-- Footer Refrences -->
+    {% include 'includes/footer_refrences.html' %}
+    <!-- Footer Refrences End -->
+</body>
+
+</html>
