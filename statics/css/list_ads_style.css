@@ -1,0 +1,108 @@
+.all-ads {
+    margin-top: 50px;
+    width: auto;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    column-gap: 20px;
+    row-gap: 20px;
+    padding: 0 20px;
+    box-sizing: border-box;
+}
+
+.all-ads a {
+    color: rgb(74, 199, 74);
+    border: 2px solid rgba(165, 152, 152, 0.2);
+    border-radius: 4px;
+    transition: box-shadow 0.4s;
+}
+
+.all-ads a:hover {
+    box-shadow: 0 0 8px rgb(184, 180, 180);
+}
+
+.ad-div {
+    width: 100%;
+    padding: 10px 15px;
+    box-sizing: border-box;
+}
+
+.div-desc {
+    color: white;
+    text-shadow: 1px 1px 6px rgb(38, 128, 230);
+}
+
+.div-desc h2 {
+    margin-bottom: 25px;
+}
+
+.div-desc-under {
+    color: rgb(202, 199, 195);
+    text-shadow: 1px 1px 3px rgb(196, 38, 38);
+}
+
+.div-desc-under h4 {
+    margin-top: 10px;
+    margin-bottom: 5px;
+}
+
+
+.txt-not-found-div {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    margin-top: 50px;
+}
+
+
+.txt-not-found-div h1 {
+    text-shadow: 1px 1px 10px rgb(253, 35, 35);
+    background-color: rgb(33, 30, 206);
+    padding: 10px;
+    border-radius: 20px;
+}
+
+.style-my-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.btn-container {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+}
+
+.btn-container button {
+    background: none;
+    width: 80px;
+    height: 40px;
+    font-size: 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: opacity 0.5s;
+}
+
+.btn-container button:hover {
+    opacity: 0.8;
+}
+
+.btn-container button:active {
+    background-color: white;
+    color: black;
+    opacity: 0.4;
+}
+
+.btn-container a:nth-of-type(1) {
+    background-color: green;
+}
+
+.btn-container a:nth-of-type(2) {
+    background-color: red;
+}

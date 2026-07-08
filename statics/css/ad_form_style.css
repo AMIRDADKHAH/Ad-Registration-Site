@@ -1,0 +1,114 @@
+body {
+    background-color: rgb(61, 59, 59);
+    color: white;
+    font-family: Arial;
+    font-weight: bold;
+    direction: rtl;
+    padding-top: 100px;
+    margin: 0;
+}
+
+a {
+    text-decoration: none;
+}
+
+span,
+button,
+label {
+    text-shadow: 1px 1px 8px rgb(26, 71, 219);
+    color: white;
+    font-weight: bold;
+    font-family: Arial;
+}
+
+.form-style {
+    width: fit-content;
+    background-color: rgb(90, 85, 85);
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
+    align-items: center;
+    gap: 30px;
+    padding-left: 70px;
+    padding-right: 70px;
+    border-radius: 12px;
+    padding-top: 15px;
+    padding-bottom: 15px;
+    margin-top: -40px;
+}
+
+.form-register {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.form-style h1 {
+    margin-top: 0;
+    text-shadow: 1px 2px 8px rgb(221, 52, 74);
+}
+
+.form-style button {
+    width: 130px;
+    height: 40px;
+    background-color: blue;
+    border: none;
+    border-radius: 9px;
+    font-weight: bold;
+    font-size: 20px;
+    cursor: pointer;
+    transition: background-color 0.4s;
+}
+
+.form-style button:hover {
+    background-color: rgb(91, 91, 241);
+}
+
+.form-style button:active {
+    opacity: 0.6;
+}
+
+.input-div {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 15px;
+}
+
+.input-div label {
+    text-shadow: 1px 2px 8px rgb(5, 130, 168);
+    font-size: 18px;
+}
+
+.input-style {
+    width: 350px;
+    height: 30px;
+    border-radius: 10px;
+    border: none;
+    outline: none;
+    background-color: rgb(211, 206, 206);
+    font-weight: bold;
+    font-family: Arial;
+    font-size: 17px;
+    color: rgb(70, 67, 67);
+}
+
+.input-style:focus {
+    box-shadow: 1px 2px 8px rgb(170, 182, 175);
+    border: none;
+}
+
+.body-input {
+    width: 400px;
+    height: 300px;
+    resize: none;
+}
+
+.form-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 30px;
+}
