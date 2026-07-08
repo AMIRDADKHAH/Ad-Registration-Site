@@ -46,6 +46,7 @@ INSTALLED_APPS = [
     # my apps
     "home_app",
     "account_app",
+    "ad_app",
 ]
 
 MIDDLEWARE = [
