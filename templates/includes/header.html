@@ -12,29 +12,21 @@
             <button onclick="change_opacity('hide-settings-category')" class="btn-category">دسته ها
                 <span>&#9660;</span></button>
             <div class="hide-settings-category" id="hide-settings-category">
-                <div class="div-category">
-                    <button class="btn-category btn-in" onclick="change_opacity('1')">املاک</button>
-                    <span>&#62;</span>
-                </div>
-                <div class="div-category">
-                    <button class="btn-category btn-in" onclick="change_opacity('2')">املاک</button>
-                    <span>&#62;</span>
-                </div>
-                <div class="div-category">
-                    <button class="btn-category btn-in" onclick="change_opacity('3')">املاک</button>
-                    <span>&#62;</span>
-                </div>
+                {% for category in categories %}
+                    <div class="div-category">
+                        <button class="btn-category btn-in" onclick="change_opacity('{{ category.id }}')">{{ category.title }}</button>
+                        <span>&#62;</span>
+                    </div>
+                {% endfor %}
             </div>
             <div>
-                <div class='under-category' id="1">
-                    <a href="">املاک</a>
+            {% for category in subcategories %}
+                <div class='under-category' id="{{category.id}}">
+                    {% for sub in category.list %}
+                        <a href="">{{ sub.title }}</a>
+                    {% endfor %}
                 </div>
-                <div class='under-category' id="2">
-                    <a href="">استخدامی</a>
-                </div>
-                <div class='under-category' id="3">
-                    <a href="">وسایل نقلیه</a>
-                </div>
+            {% endfor %}
             </div>
         </div>
         <form action="search.php">
