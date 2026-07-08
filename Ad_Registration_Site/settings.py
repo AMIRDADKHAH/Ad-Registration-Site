@@ -132,10 +132,12 @@ STATICFILES_DIRS = [
     os.path.join(BASE_DIR, "statics"),
 ]
 
+MEDIA_URL = "media/"
+
+MEDIA_ROOT = os.path.join("media")
 
 
 AUTH_USER_MODEL = "account_app.User"
-
 
 AUTHENTICATION_BACKENDS = [
     "django.contrib.auth.backends.ModelBackend",

@@ -1,4 +1,10 @@
 from django.db import models
+from account_app.models import User
+from multiselectfield import MultiSelectField
+
+
+class Settings(models.Model):
+    count = models.BigIntegerField(default=1)
 
 
 class Category(models.Model):
@@ -12,3 +18,160 @@ class Category(models.Model):
 
     def __str__(self):
         return self.title
+    
+
+class Color(models.Model):
+    title = models.CharField(max_length=100, verbose_name="عنوان")
+    created = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        verbose_name = "رنگ"
+        verbose_name_plural = "رنگ ها"
+
+    def __str__(self):
+        return self.title
+
+
+
+def ad_uploaded_path_file(instance, filename):
+    get_setting, created = Settings.objects.get_or_create(count=1)
+    id = get_setting.count
+    get_setting.count += 1
+    get_setting.save()
+    return f"books/{id}/{filename}"
+
+
+
+FUEL_TYPE_CHOICES = [
+    ('گاز', 'گاز'),
+    ('بنزین', 'بنزین'),
+    ('دوگانه', 'دوگانه'),
+]
+
+GEARBOX_CHOICES = [
+    ('دنده ای', 'دنده ای'),
+    ('اتوماتیک', 'اتوماتیک'),
+]
+
+IS_EXCHANGE_CHOICES = [
+    ('بله', 'بله'),
+    ('خیر', 'خیر'),
+]
+
+STATUS_CHOICES = [
+    ('استوک', 'استوک'),
+    ('درحد نو', 'درحد نو'),
+    ('نو', 'نو'),
+]
+
+RELATED_VECHILE_CHOICES = [
+    ("خودرو سواری و وانت", "خودرو سواری و وانت"),
+    ("موتور سیکلت", "موتور سیکلت"),
+    ("قطعات یدکی", "قطعات یدکی"),
+]
+
+
+HISTORY_CHOICES = [(f"{i+1} سال", f"{i+1} سال") for i in range(10)]
+
+TYPE_JOB_CHOICES = [
+    ('تمام وقت', 'تمام وقت'),
+    ('پاره وقت', 'پاره وقت'),
+    ('پیمان کاری / پروژه ای', 'پیمان کاری / پروژه ای'),
+    ('کار آموزی', 'کار آموزی'),
+]
+
+PAY_JOB_CHOICES = [
+    ('ماهانه', 'ماهانه'),
+    ('روزانه', 'روزانه'),
+    ('ساعتی', 'ساعتی'),
+    ('پورسانتی / درصدی', 'پورسانتی / درصدی'),
+    ('توافقی', 'توافقی'),
+]
+
+BIMEH_CHOICES = [
+    ('دارد', 'دارد'),
+    ('ندارد', 'ندارد'),
+]
+
+STATUS_MILITARY_CHOICES = [
+    ('فرقی ندارد', 'فرقی ندارد'),
+    ('اتمام یا معافیت الزامی است', 'اتمام یا معافیت الزامی است'),
+]
+
+GENDER_CHOICES = [
+    ('مرد', 'مرد'),
+    ('زن', 'زن'),
+    ('اسپرت', 'اسپرت'),
+]
+
+GENS_CHOICES = [
+    ('پلاستیک', 'پلاستیک'),
+    ('چوب', 'چوب'),
+    ('پارچه', 'پارچه'),
+]
+
+class Ad(models.Model):
+    user = models.ForeignKey(User, on_delete=models.CASCADE, related_name="ads", verbose_name="کاربر")
+    category = models.ForeignKey(Category, on_delete=models.CASCADE, related_name="ads", verbose_name="دسته بندی")
+    title = models.CharField(max_length=150, verbose_name="عنوان")
+    body = models.TextField(verbose_name="توضیح")
+    address = models.CharField(max_length=250, verbose_name="آدرس")
+    created = models.DateTimeField(auto_now_add=True)
+    updated = models.DateTimeField(auto_now=True)
+    price = models.PositiveBigIntegerField(null=True, blank=True, verbose_name="قیمت")
+    price_all = models.PositiveBigIntegerField(null=True, blank=True, verbose_name="قیمت کل")
+    price_per_metr = models.PositiveBigIntegerField(null=True, blank=True, verbose_name="قیمت هر متر")
+    color = models.ForeignKey(Color, on_delete=models.CASCADE, null=True, blank=True, verbose_name="رنگ")
+    model = models.IntegerField(null=True, blank=True, verbose_name="مدل (سال تولید)")
+    used = models.BigIntegerField(null=True, blank=True, verbose_name="کارکرد")
+    fuel_type = models.CharField(max_length=30, choices=FUEL_TYPE_CHOICES, null=True, blank=True, verbose_name="نوع سوخت")
+    gearbox = models.CharField(max_length=30, choices=GEARBOX_CHOICES, null=True, blank=True, verbose_name="گیربکس")
+    is_exchange = models.CharField(max_length=10, choices=IS_EXCHANGE_CHOICES, null=True, blank=True, verbose_name="مایل به معاوضه")
+    status = models.CharField(max_length=30, choices=STATUS_CHOICES, null=True, blank=True, verbose_name="وضعیت")
+    related_vechile = models.CharField(max_length=50, choices=RELATED_VECHILE_CHOICES, null=True, blank=True, verbose_name="نوع وسیله نقلیه مرتبط")
+    metr = models.IntegerField(null=True, blank=True, verbose_name="متر")
+    rooms = models.IntegerField(null=True, blank=True, verbose_name="اتاق")
+    floor = models.IntegerField(null=True, blank=True, verbose_name="طبقه")
+    deposit = models.PositiveBigIntegerField(null=True, blank=True, verbose_name="ودیعه")
+    month_rent = models.PositiveBigIntegerField(null=True, blank=True, verbose_name="اجاره ماهانه")
+    history = models.CharField(max_length=50, null=True, blank=True, choices=HISTORY_CHOICES, verbose_name="سابقه مورد نیاز")
+    type_job = models.CharField(max_length=30, null=True, blank=True, choices=TYPE_JOB_CHOICES, verbose_name="نوع همکاری")
+    pay_job = models.CharField(max_length=30, null=True, blank=True, choices=PAY_JOB_CHOICES, verbose_name="شیوه پرداخت")
+    bimeh = models.CharField(max_length=10, null=True, blank=True, choices=BIMEH_CHOICES, verbose_name="بیمه")
+    status_military = models.CharField(max_length=50, null=True, blank=True, choices=STATUS_MILITARY_CHOICES, verbose_name="وضعیت سربازی")
+    gender = models.CharField(max_length=30, null=True, blank=True, choices=GENDER_CHOICES, verbose_name="جنسیت")
+    gens = models.CharField(max_length=30, null=True, blank=True, choices=GENS_CHOICES, verbose_name="جنس")
+    image1 = models.ImageField(verbose_name="عکس 1", upload_to=ad_uploaded_path_file)
+    image2 = models.ImageField(verbose_name="عکس 2", null=True, blank=True, upload_to=ad_uploaded_path_file)
+    image3 = models.ImageField(verbose_name="عکس 3", null=True, blank=True, upload_to=ad_uploaded_path_file)
+
+    class Meta:
+        verbose_name = "آگهی"
+        verbose_name_plural = "آگهی ها"
+    
+    def __str__(self):
+        return f"{self.title} -- {self.body[:30]}"
+
+
+
+AD_FIELDS_LIST = []
+
+fields = Ad._meta.fields
+
+for field in fields:
+    not_fields = ["id", "user", "category", "title", "body", "address", "image1", "image2", "image3", "created", "updated"]
+    f = (field.name, field.verbose_name)
+    if field.name not in not_fields:
+        AD_FIELDS_LIST.append(f)
+
+
+class Type(models.Model):
+    category = models.ForeignKey(Category, on_delete=models.CASCADE, verbose_name="دسته بندی")
+    field_list = MultiSelectField(choices=AD_FIELDS_LIST, verbose_name="لیست فیلدها")
+
+    class Meta:
+        verbose_name = "لیست نوع فیلد"
+        verbose_name_plural = "لیست نوع فیلد ها"
+
+    def __str__(self):
+        return self.category.title
