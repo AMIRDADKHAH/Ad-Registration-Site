@@ -45,7 +45,7 @@ INSTALLED_APPS = [
 
     # my apps
     "home_app",
-    
+    "account_app",
 ]
 
 MIDDLEWARE = [
@@ -113,9 +113,9 @@ AUTH_PASSWORD_VALIDATORS = [
 # Internationalization
 # https://docs.djangoproject.com/en/6.0/topics/i18n/
 
-LANGUAGE_CODE = 'en-us'
+LANGUAGE_CODE = 'fa-ir'
 
-TIME_ZONE = 'fa-ir'
+TIME_ZONE = 'Asia/Tehran'
 
 USE_I18N = True
 
@@ -128,4 +128,14 @@ USE_TZ = True
 STATIC_URL = 'static/'
 STATICFILES_DIRS = [
     os.path.join(BASE_DIR, "statics"),
+]
+
+
+
+AUTH_USER_MODEL = "account_app.User"
+
+
+AUTHENTICATION_BACKENDS = [
+    "django.contrib.auth.backends.ModelBackend",
+    "account_app.authentication.EmailAuthBackend",
 ]

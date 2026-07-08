@@ -17,7 +17,12 @@ Including another URLconf
 from django.contrib import admin
 from django.urls import path, include
 
+# phone: 09123456789
+# password: ad
+
+
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('', include("home_app.urls")),
+    path('', include("account_app.urls")),
 ]
