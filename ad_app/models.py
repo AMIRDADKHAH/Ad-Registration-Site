@@ -1,10 +1,8 @@
 from django.db import models
 from account_app.models import User
 from multiselectfield import MultiSelectField
+import uuid
 
-
-class Settings(models.Model):
-    count = models.BigIntegerField(default=1)
 
 
 class Category(models.Model):
@@ -34,11 +32,7 @@ class Color(models.Model):
 
 
 def ad_uploaded_path_file(instance, filename):
-    get_setting, created = Settings.objects.get_or_create(count=1)
-    id = get_setting.count
-    get_setting.count += 1
-    get_setting.save()
-    return f"books/{id}/{filename}"
+    return f"ads/{instance.uuid}/{filename}"
 
 
 
@@ -111,6 +105,7 @@ GENS_CHOICES = [
 ]
 
 class Ad(models.Model):
+    uuid = models.UUIDField(default=uuid.uuid4, editable=False, unique=True)
     user = models.ForeignKey(User, on_delete=models.CASCADE, related_name="ads", verbose_name="کاربر")
     category = models.ForeignKey(Category, on_delete=models.CASCADE, related_name="ads", verbose_name="دسته بندی")
     title = models.CharField(max_length=150, verbose_name="عنوان")
