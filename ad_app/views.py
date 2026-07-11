@@ -1,9 +1,8 @@
 from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib import messages
 from django.http import HttpResponse
-from django.views.generic import TemplateView, ListView, View
-from django.urls import reverse
-from ad_app.models import Category, Type
+from django.views.generic import ListView, View
+from ad_app.models import Category, Type, Ad
 from .forms import AdForm
 from account_app.mixins import CustomLoginRequiredMixin
 
@@ -67,3 +66,13 @@ class AdFormView(CustomLoginRequiredMixin, View):
             return render(request, "ad_app/ad_form.html", context={"form": ad_form, "sub_category": sub_category})
         else:
             return redirect("home_app:home")
+        
+
+
+class CategoryView(ListView):
+    model = Ad
+    template_name = "home_app/home.html"
+
+    def get_queryset(self):
+        sub_category_id = self.kwargs.get("sub_category_id")
+        return self.model.objects.filter(category=sub_category_id).order_by("-updated")

@@ -41,7 +41,7 @@
             {% for category in subcategories %}
                 <div class='under-category' id="{{category.id}}">
                     {% for sub in category.list %}
-                        <a href="">{{ sub.title }}</a>
+                        <a href="{% url 'ad_app:category' sub.id %}">{{ sub.title }}</a>
                     {% endfor %}
                 </div>
             {% endfor %}

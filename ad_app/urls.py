@@ -9,4 +9,5 @@ urlpatterns = [
     path("form/select-category", views.CategorySelectView.as_view(), name="select_category"),
     path("form/select-sub-category/<int:category_id>", views.SubCategorySelectView.as_view(), name="select_sub_category"),
     path("form/<int:sub_category_id>", views.AdFormView.as_view(), name="ad_form"),
+    path("category/<int:sub_category_id>", views.CategoryView.as_view(), name="category"),
 ]
