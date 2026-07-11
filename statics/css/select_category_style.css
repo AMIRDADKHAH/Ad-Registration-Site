@@ -11,10 +11,10 @@
     font-family: Arial;
     border: 1px solid #ccc;
     border-radius: 8px;
-    background-color: #fff;
     color: #333;
     outline: none;
     cursor: pointer;
+    margin-top: 5px;
 
     appearance: none;
     -webkit-appearance: none;
@@ -38,7 +38,7 @@
     font-size: 16px;
     border: 1px solid #ccc;
     border-radius: 8px;
-    background-color: #fff;
+    background-color: rgb(211, 206, 206);
     color: #333;
     outline: none;
     cursor: pointer;

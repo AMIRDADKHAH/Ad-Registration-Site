@@ -1,5 +1,23 @@
 {% load static %}
 
+{% if messages %}
+    <style>
+        .message {
+            border-radius: 5px;
+            padding: 15px;
+            background-color: green;
+            color: white;
+            font-size:25px;
+        }   
+    </style>
+    {% for message in messages %}
+        <div style="width: 100%; display: flex; justify-content: center; ">
+            <div class="message">
+                {{ message }}
+            </div>
+        </div>
+    {% endfor %}
+{% endif %}
 <header class="header-top">
     <div class="right-section">
         <a href="{% url 'home_app:home' %}" style="text-decoration: none;">
@@ -41,15 +59,18 @@
                         class="img-profile"></div>
                 <span style="margin-right: 10px;">پروفایل من</span>
             </button>
-            <!-- <div class="hide-settings" id="hide-settings">
-                        <a><span>5155555555521</span></a>
-                        <a href="logout.php"><span>خروج از حساب</span></a>
-                        <a href="my_ads.php"><span>آگهی های من</span></a>
-                    </div> -->
-            <div class="hide-settings" id="hide-settings">
-                <a href="login.php"><span>ورود به سایت</span></a>
-                <a href="register.php"><span>ثبت نام در سایت</span></a>
-            </div>
+            {% if request.user.is_authenticated %}
+                <div class="hide-settings" id="hide-settings">
+                    <a href="my_ads.php"><span>ویرایش پروفایل</span></a>
+                    <a href="my_ads.php"><span>آگهی های من</span></a>
+                    <a href="{% url 'account_app:logout' %}"><span>خروج از حساب</span></a>
+                </div>
+            {% else %}
+                <div class="hide-settings" id="hide-settings">
+                    <a href="{% url 'account_app:login' %}"><span>ورود به سایت</span></a>
+                    <a href="{% url 'account_app:register' %}"><span>ثبت نام در سایت</span></a>
+                </div>
+            {% endif %}
         </div>
 
         <div>
@@ -59,7 +80,7 @@
             </a>
         </div>
 
-        <a href="select_category.php" style="margin-left: 15px;">
+        <a href="{% url 'ad_app:select_category' %}" style="margin-left: 15px;">
             <button class="btn-ad">ثبت آگهی</button>
         </a>
     </div>

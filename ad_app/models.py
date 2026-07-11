@@ -93,8 +93,8 @@ STATUS_MILITARY_CHOICES = [
 ]
 
 GENDER_CHOICES = [
-    ('مرد', 'مرد'),
-    ('زن', 'زن'),
+    ('مردانه', 'مردانه'),
+    ('زنانه', 'زنانه'),
     ('اسپرت', 'اسپرت'),
 ]
 
@@ -113,6 +113,7 @@ class Ad(models.Model):
     address = models.CharField(max_length=250, verbose_name="آدرس")
     created = models.DateTimeField(auto_now_add=True)
     updated = models.DateTimeField(auto_now=True)
+    salary = models.PositiveBigIntegerField(null=True, blank=True, verbose_name="حقوق")
     price = models.PositiveBigIntegerField(null=True, blank=True, verbose_name="قیمت")
     price_all = models.PositiveBigIntegerField(null=True, blank=True, verbose_name="قیمت کل")
     price_per_metr = models.PositiveBigIntegerField(null=True, blank=True, verbose_name="قیمت هر متر")
@@ -125,6 +126,7 @@ class Ad(models.Model):
     status = models.CharField(max_length=30, choices=STATUS_CHOICES, null=True, blank=True, verbose_name="وضعیت")
     related_vechile = models.CharField(max_length=50, choices=RELATED_VECHILE_CHOICES, null=True, blank=True, verbose_name="نوع وسیله نقلیه مرتبط")
     metr = models.IntegerField(null=True, blank=True, verbose_name="متر")
+    year_created = models.IntegerField(null=True, blank=True, verbose_name="سال ساخت")
     rooms = models.IntegerField(null=True, blank=True, verbose_name="اتاق")
     floor = models.IntegerField(null=True, blank=True, verbose_name="طبقه")
     deposit = models.PositiveBigIntegerField(null=True, blank=True, verbose_name="ودیعه")
@@ -134,7 +136,7 @@ class Ad(models.Model):
     pay_job = models.CharField(max_length=30, null=True, blank=True, choices=PAY_JOB_CHOICES, verbose_name="شیوه پرداخت")
     bimeh = models.CharField(max_length=10, null=True, blank=True, choices=BIMEH_CHOICES, verbose_name="بیمه")
     status_military = models.CharField(max_length=50, null=True, blank=True, choices=STATUS_MILITARY_CHOICES, verbose_name="وضعیت سربازی")
-    gender = models.CharField(max_length=30, null=True, blank=True, choices=GENDER_CHOICES, verbose_name="جنسیت")
+    gender = models.CharField(max_length=30, null=True, blank=True, choices=GENDER_CHOICES, verbose_name="زنانه / مردانه")
     gens = models.CharField(max_length=30, null=True, blank=True, choices=GENS_CHOICES, verbose_name="جنس")
     image1 = models.ImageField(verbose_name="عکس 1", upload_to=ad_uploaded_path_file)
     image2 = models.ImageField(verbose_name="عکس 2", null=True, blank=True, upload_to=ad_uploaded_path_file)
@@ -154,14 +156,14 @@ AD_FIELDS_LIST = []
 fields = Ad._meta.fields
 
 for field in fields:
-    not_fields = ["id", "user", "category", "title", "body", "address", "image1", "image2", "image3", "created", "updated"]
+    not_fields = ["id", "uuid", "user", "category", "title", "body", "address", "image1", "image2", "image3", "created", "updated"]
     f = (field.name, field.verbose_name)
     if field.name not in not_fields:
         AD_FIELDS_LIST.append(f)
 
 
 class Type(models.Model):
-    category = models.ForeignKey(Category, on_delete=models.CASCADE, verbose_name="دسته بندی")
+    category = models.ManyToManyField(Category, verbose_name="دسته بندی")
     field_list = MultiSelectField(choices=AD_FIELDS_LIST, verbose_name="لیست فیلدها")
 
     class Meta:
@@ -169,4 +171,4 @@ class Type(models.Model):
         verbose_name_plural = "لیست نوع فیلد ها"
 
     def __str__(self):
-        return self.category.title
+        return " --- ".join(c.title for c in self.category.all())

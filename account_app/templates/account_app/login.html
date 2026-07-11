@@ -1,0 +1,36 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fa">
+
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="{% static 'css/form_style.css' %}">
+    <title>ورود به سایت</title>
+</head>
+
+<body dir="rtl">
+    <form action="" method="post" class="form-register">
+        <h1>فرم ورود</h1>
+        {% csrf_token %}
+        
+        {% for error in form.non_field_errors %}
+            <p style="background-color: red; color: white; font-weight: bold;">{{ error }}</p>
+        {% endfor %}
+
+        <div class="input-div">
+            <label for="">{{ form.username.label }}:</label>
+            {{ form.username }}
+        </div>
+        <div class="input-div">
+            <label for="">{{ form.password.label }}:</label>
+            {{ form.password }}
+        </div>
+        <button type="submit">ورود</button>
+
+        <div>
+            <a href="{% url 'account_app:register' %}" style="color: rgb(48, 199, 98); font-size: 20px; text-decoration: underline;">حساب کاربری ندارید؟</a>
+        </div>
+    </form>
+
+</body>
+</html>

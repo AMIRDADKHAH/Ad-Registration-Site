@@ -18,3 +18,4 @@ class AdAdmin(admin.ModelAdmin):
 
 
 admin.site.register(models.Type)
+admin.site.register(models.Color)

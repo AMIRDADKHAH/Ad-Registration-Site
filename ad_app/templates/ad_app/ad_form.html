@@ -1,0 +1,79 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fa">
+
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="{% static 'css/ad_form_style.css' %}">
+    <link rel="stylesheet" href="{% static 'css/select_category_style.css' %}">
+    <title>ثبت آگهی {{ sub_category.title }}</title>
+</head>
+
+<form method="post" enctype="multipart/form-data" class="form-style">
+    {% csrf_token %}
+
+    <div style="display: flex; justify-content: center;margin-bottom: 20px;">
+        <h1>فرم ثبت آگهی {{ sub_category.title }}</h1>
+    </div>
+
+    <input type="hidden" name="sub_category" value="{{ sub_category.id }}">
+
+    <div class="form-container">
+
+        {% for field in form %}
+                {% if field.name != "image1" and field.name != "image2" and field.name != "image3" and field.name != "body" %}
+
+                    <div class="input-div">
+                        {% if field.field.widget.input_type == "select" %}
+                            <div class="select-div">
+                                <label>{{ field.label }}:</label>
+                                <div class="select-box">
+                                    {{ field }}
+                                </div>
+                            </div>
+                        {% else %}
+                            <label>{{ field.label }}:</label>
+
+                            {{ field }}
+                        {% endif %}
+                    </div>
+
+                {% endif %}
+
+        {% endfor %}
+        <div class="input-div full-width">
+
+            <label>{{ form.body.label }}:</label>
+
+            {{ form.body }}
+
+        </div>
+    </div>
+
+    <div class="image-container">
+
+        <div class="input-div">
+            <label>{{ form.image1.label }}:</label>
+            {{ form.image1 }}
+        </div>
+
+        <div class="input-div">
+            <label>{{ form.image2.label }}:</label>
+            {{ form.image2 }}
+        </div>
+
+        <div class="input-div">
+            <label>{{ form.image3.label }}:</label>
+            {{ form.image3 }}
+        </div>
+
+    </div>
+
+    <div style="display: flex; justify-content: center; margin-top: 40px;">
+        <button type="submit">
+            ثبت آگهی
+        </button>
+    </div>
+</form>
+
+</html>

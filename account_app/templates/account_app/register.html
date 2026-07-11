@@ -1,0 +1,40 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fa">
+
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="{% static 'css/form_style.css' %}">
+    <title>ثبت نام در سایت</title>
+</head>
+
+<body dir="rtl">
+    <form action="" method="post" class="form-register">
+        <h1>فرم ثبت نام</h1>
+        {% csrf_token %}
+        
+        {% for error in form.non_field_errors %}
+                <p style="background-color: red; color: white; font-weight: bold;">{{ error }}</p>
+        {% endfor %}
+
+        <div class="input-div">
+            <label for="">{{ form.phone.label }}:</label>
+            {{ form.phone }}
+        </div>
+        <div class="input-div">
+            <label for="">{{ form.email.label }}:</label>
+            {{ form.email }}
+        </div>
+        <div class="input-div">
+            <label for="">{{ form.password1.label }}:</label>
+            {{ form.password1 }}
+        </div>
+        <div class="input-div">
+            <label for="">{{ form.password2.label }}:</label>
+            {{ form.password2 }}
+        </div>
+        <button type="submit">ثبت نام</button>
+    </form>
+
+</body>
+</html>

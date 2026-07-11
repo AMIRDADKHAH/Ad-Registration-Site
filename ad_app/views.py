@@ -1,3 +1,69 @@
-from django.shortcuts import render
+from django.shortcuts import render, redirect, get_object_or_404
+from django.contrib import messages
+from django.http import HttpResponse
+from django.views.generic import TemplateView, ListView, View
+from django.urls import reverse
+from ad_app.models import Category, Type
+from .forms import AdForm
+from account_app.mixins import CustomLoginRequiredMixin
 
-# Create your views here.
+
+
+class CategorySelectView(CustomLoginRequiredMixin, View):
+    template_name = "ad_app/category_form.html"
+
+    def post(self, request, *args, **kwargs):
+        return redirect("home_app:home")
+
+    def get(self, request, *args, **kwargs):
+        print(request.GET)
+        category_id = request.GET.get("category-id")
+        if category_id:
+            return redirect("ad_app:select_sub_category", category_id=category_id)
+        else:
+            return render(request, self.template_name)
+
+
+class SubCategorySelectView(CustomLoginRequiredMixin, View):
+
+    def post(self, request, *args, **kwargs):
+        return redirect("home_app:home")
+        
+    def get(self, request, *args, **kwargs):
+        sub_category_id = request.GET.get("sub_category_id")
+        if sub_category_id:
+            return redirect("ad_app:ad_form", sub_category_id=sub_category_id)
+        category_id = kwargs.get("category_id")
+        sub_categories = Category.objects.filter(parent=int(category_id))
+        return render(request, "ad_app/sub_category_form.html", context={'sub_categories_list': sub_categories})
+
+
+class AdFormView(CustomLoginRequiredMixin, View):
+
+    def post(self, request, *args, **kwargs):
+        sub_category_id = request.POST.get("sub_category")
+        sub_category = Category.objects.get(id=sub_category_id)
+        list_fields = get_object_or_404(Type, category=sub_category_id)
+        ad_form = AdForm(request.POST, request.FILES, list_fields=list_fields.field_list.copy())
+
+        if ad_form.is_valid():
+            form = ad_form.save(commit=False)
+            form.user = request.user
+            form.category = sub_category
+            form.save()
+            messages.success(request, "آگهی شما با موفقیت ثبت شد!")
+            return redirect("home_app:home")
+        else:
+            print(ad_form.errors)
+        return redirect("home_app:home")
+        
+        
+    def get(self, request, *args, **kwargs):
+        sub_category_id = kwargs.get("sub_category_id")
+        if sub_category_id:
+            sub_category = Category.objects.get(id=sub_category_id)
+            list_fields = get_object_or_404(Type, category=sub_category_id)
+            ad_form = AdForm(list_fields=list_fields.field_list.copy())
+            return render(request, "ad_app/ad_form.html", context={"form": ad_form, "sub_category": sub_category})
+        else:
+            return redirect("home_app:home")

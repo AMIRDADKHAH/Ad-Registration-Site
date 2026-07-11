@@ -1,0 +1,29 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fa">
+
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="{% static 'css/form_style.css' %}">
+    <link rel="stylesheet" href="{% static 'css/select_category_style.css' %}">
+    <title>انتخاب دسته بندی</title>
+</head>
+
+<body>
+    <form class="form-register" style="margin-top: 35px;">
+        <h1>زیر دسته ها</h1>
+        <input type="hidden" name="category-id" value="">
+        <label style="font-size: 22px;" for=""> زیر دسته خود را برای ثبت آگهی انتخاب کنید:</label>
+        <div class="select-box">
+            <select name="sub_category_id" class="category-select" required>
+                <option value=""></option>
+                {% for sub in sub_categories_list %}
+                    <option value="{{ sub.id }}">{{ sub.title }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <button type="submit">بعدی</button>
+    </form>
+</body>
+
+</html>
