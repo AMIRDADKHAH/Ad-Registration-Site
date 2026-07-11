@@ -2,6 +2,7 @@ from django.db import models
 from account_app.models import User
 from multiselectfield import MultiSelectField
 import uuid
+from django.utils import timezone
 
 
 
@@ -141,6 +142,31 @@ class Ad(models.Model):
     image1 = models.ImageField(verbose_name="عکس 1", upload_to=ad_uploaded_path_file)
     image2 = models.ImageField(verbose_name="عکس 2", null=True, blank=True, upload_to=ad_uploaded_path_file)
     image3 = models.ImageField(verbose_name="عکس 3", null=True, blank=True, upload_to=ad_uploaded_path_file)
+    
+    @property
+    def time_ago(self):
+        diff = timezone.now() - self.updated
+
+        if diff.days >= 30:
+            months = diff.days // 30
+            return f"{months} ماه پیش"
+
+        if diff.days >= 7:
+            weeks = diff.days // 7
+            return f"{weeks} هفته پیش"
+        
+        if diff.days > 0:
+            return f"{diff.days} روز پیش"
+
+        hours = diff.seconds // 3600
+        if hours > 0:
+            return f"{hours} ساعت پیش"
+
+        minutes = diff.seconds // 60
+        if minutes > 0:
+            return f"{minutes} دقیقه پیش"
+
+        return "لحظاتی پیش"
 
     class Meta:
         verbose_name = "آگهی"
