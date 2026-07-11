@@ -5,6 +5,7 @@ from django.views.generic import ListView, View
 from ad_app.models import Category, Type, Ad
 from .forms import AdForm
 from account_app.mixins import CustomLoginRequiredMixin
+from django.db.models import Q
 
 
 
@@ -76,3 +77,11 @@ class CategoryView(ListView):
     def get_queryset(self):
         sub_category_id = self.kwargs.get("sub_category_id")
         return self.model.objects.filter(category=sub_category_id).order_by("-updated")
+
+
+
+class SearchView(CategoryView):
+
+    def get_queryset(self):
+        q = self.request.GET.get("q")
+        return self.model.objects.filter(Q(title__icontains=q) | Q(body__icontains=q))

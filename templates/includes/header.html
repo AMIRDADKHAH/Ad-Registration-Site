@@ -47,8 +47,8 @@
             {% endfor %}
             </div>
         </div>
-        <form action="search.php">
-            <input type="text" value="" name="q" placeholder="جستجو در  همه آگهی ها" class="search-input">
+        <form action="{% url 'ad_app:search' %}">
+            <input type="text" value="{% if request.GET.q %}{{request.GET.q}}{% endif %}" name="q" placeholder="جستجو در  همه آگهی ها" class="search-input">
         </form>
     </div>
 
