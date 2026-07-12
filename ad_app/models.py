@@ -3,6 +3,7 @@ from account_app.models import User
 from multiselectfield import MultiSelectField
 import uuid
 from django.utils import timezone
+from django.utils.text import slugify
 
 
 
@@ -106,6 +107,7 @@ GENS_CHOICES = [
 ]
 
 class Ad(models.Model):
+    slug = models.SlugField(null=True, blank=True)
     uuid = models.UUIDField(default=uuid.uuid4, editable=False, unique=True)
     user = models.ForeignKey(User, on_delete=models.CASCADE, related_name="ads", verbose_name="کاربر")
     category = models.ForeignKey(Category, on_delete=models.CASCADE, related_name="ads", verbose_name="دسته بندی")
@@ -168,21 +170,55 @@ class Ad(models.Model):
 
         return "لحظاتی پیش"
 
+    def get_dynamic_fields(self, field_list):
+        result = []
+
+        PRICE_FIELDS = [
+            "salary",
+            "price",
+            "price_all",
+            "price_per_metr",
+            "deposit",
+            "month_rent",
+        ]
+
+        COMMA_FIELDS = [
+            "used",
+        ]
+
+        for field in field_list:
+            if field in PRICE_FIELDS:
+                value = f"{getattr(self, field):,} تومان"
+            elif field in COMMA_FIELDS:
+                value = f"{getattr(self, field):,}"
+            else:
+                value = getattr(self, field)
+            result.append({
+                "label": self._meta.get_field(field).verbose_name,
+                "value": value
+            })
+
+        return result
+
     class Meta:
         verbose_name = "آگهی"
         verbose_name_plural = "آگهی ها"
     
     def __str__(self):
         return f"{self.title} -- {self.body[:30]}"
+    
+    def save(self):
+        self.slug = slugify(self.title, allow_unicode=True)
+        return super().save()
 
 
 
 AD_FIELDS_LIST = []
 
+not_fields = ["id", "uuid", "user", "category", "title", "body", "address", "image1", "image2", "image3", "created", "updated"]
 fields = Ad._meta.fields
 
 for field in fields:
-    not_fields = ["id", "uuid", "user", "category", "title", "body", "address", "image1", "image2", "image3", "created", "updated"]
     f = (field.name, field.verbose_name)
     if field.name not in not_fields:
         AD_FIELDS_LIST.append(f)

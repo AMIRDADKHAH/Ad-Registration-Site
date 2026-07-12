@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+{% load static %}
+
+
+{% block title %} {{ ad.title }} {% endblock %}
+
+
+{% block content %}
+    <div class="item-detail">
+        <div>
+            <h1>{{ ad.title }}</h1>
+            <h4>{{ ad.time_ago }} در {{ ad.address }}</h4>
+
+            <div class="info">
+                <h4>شماره تلفن:</h4>
+                <h4>{{ ad.user.phone }}</h4>
+            </div>
+            
+            <hr style="width: 400px; margin: 0px;">
+            
+            {% for field in field_list %}
+                <div class="info">
+                    <h4>{{ field.label }}:</h4>
+                    <h4>{{ field.value }}</h4>
+                </div>
+                
+                <hr style="width: 400px; margin: 0px;">
+            {% endfor %}
+
+            <h2>توضیحات:</h2>
+            <p>{{ ad.body|linebreaksbr }}</p>
+        </div>
+        <div>
+            <img src="{{ ad.image1.url }}" id="main-img" alt="" width="450px" height="450px">
+            <div class="images-container">
+                <button onclick="change_image('{{ ad.image1.url }}')">
+                    <img src="{{ ad.image1.url }}" alt="" width="100px" height="100px">
+                </button>
+                {% if ad.image2 %}
+                    <button onclick="change_image('{{ ad.image2.url }}')">
+                        <img src="{{ ad.image2.url }}" alt="" width="100px" height="100px">
+                    </button>
+                {% endif %}
+                {% if ad.image3 %}
+                    <button onclick="change_image('{{ ad.image3.url }}')">
+                        <img src="{{ ad.image3.url }}" alt="" width="100px" height="100px">
+                    </button>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+{% endblock %}

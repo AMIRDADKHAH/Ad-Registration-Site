@@ -11,4 +11,5 @@ urlpatterns = [
     path("form/<int:sub_category_id>", views.AdFormView.as_view(), name="ad_form"),
     path("category/<int:sub_category_id>", views.CategoryView.as_view(), name="category"),
     path("search", views.SearchView.as_view(), name="search"),
+    path("detail/<int:id>/<str:slug>", views.AdDetailView.as_view(), name="detail"),
 ]

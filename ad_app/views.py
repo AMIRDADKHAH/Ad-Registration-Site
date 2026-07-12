@@ -1,7 +1,7 @@
 from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib import messages
 from django.http import HttpResponse
-from django.views.generic import ListView, View
+from django.views.generic import ListView, View, DetailView
 from ad_app.models import Category, Type, Ad
 from .forms import AdForm
 from account_app.mixins import CustomLoginRequiredMixin
@@ -83,3 +83,27 @@ class SearchView(CategoryView):
     def get_queryset(self):
         q = self.request.GET.get("q")
         return self.model.objects.filter(Q(title__icontains=q) | Q(body__icontains=q))
+    
+
+
+class AdDetailView(DetailView):
+    model = Ad
+    template_name = "ad_app/ad_detail.html"
+
+    def get_object(self, queryset=None):
+        queryset = queryset or self.get_queryset()
+
+        id_ = self.kwargs.get("id")
+        slug = self.kwargs.get("slug")
+        
+        return get_object_or_404(queryset, id=id_, slug=slug)
+    
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        
+        ad = self.object
+        type_obj = Type.objects.get(category=ad.category)
+
+        context["field_list"] = ad.get_dynamic_fields(type_obj.field_list)
+
+        return context

@@ -8,7 +8,7 @@
 {% block content %}
     <div class="all-ads">
         {% for ad in object_list %}
-            <a href="" class="ad-div">
+            <a href="{% url 'ad_app:detail' ad.id ad.slug %}" class="ad-div">
                 <div>
                     <img src="{{ ad.image1.url }}" alt="" width="100%" height="250px" style="border-radius: 8px;">
                 </div>
