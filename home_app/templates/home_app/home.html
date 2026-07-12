@@ -1,5 +1,7 @@
 {% extends 'base.html' %}
 {% load static %}
+{% load filters %}
+
 
 {% block title %} ثبت انواع آگهی در مشهد {% endblock %}
 
@@ -24,16 +26,19 @@
                                 <h4>پرداخت {{ ad.pay_job }}</h4>
                             {% endif %}
                         {% elif ad.deposit %}
-                            <h4>ودیعه: {{ ad.deposit }}</h4>
-                            <h4>اجاره: {{ ad.month_rent }}</h4>
+                            <h4>ودیعه: {{ ad.deposit|price_three_number }} تومان</h4>
+                            <h4>اجاره: {{ ad.month_rent|price_three_number }} تومان</h4>
                         {% else %}
                             <br>
                         {% endif %}
 
                         {% if ad.salary %}
-                            <h4>حقوق با {{ ad.salary }} تومان</h4>
+                            <h4>حقوق با {{ ad.salary|price_three_number }} تومان</h4>
                         {% elif ad.price %}
-                            <h4>{{ ad.price }} تومان</h4>
+                            <h4>{{ ad.price|price_three_number  }} تومان</h4>
+
+                        {% elif ad.price_all %}
+                            <h4>{{ ad.price_all|price_three_number }} تومان</h4>
                         {% endif %}
 
                         <h4>{{ ad.time_ago }}</h4>

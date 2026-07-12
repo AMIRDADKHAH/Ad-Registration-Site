@@ -16,7 +16,6 @@ class CategorySelectView(CustomLoginRequiredMixin, View):
         return redirect("home_app:home")
 
     def get(self, request, *args, **kwargs):
-        print(request.GET)
         category_id = request.GET.get("category-id")
         if category_id:
             return redirect("ad_app:select_sub_category", category_id=category_id)
@@ -53,8 +52,7 @@ class AdFormView(CustomLoginRequiredMixin, View):
             form.save()
             messages.success(request, "آگهی شما با موفقیت ثبت شد!")
             return redirect("home_app:home")
-        else:
-            print(ad_form.errors)
+        
         return redirect("home_app:home")
         
         
