@@ -5,7 +5,7 @@ from django.contrib.auth import authenticate, login, logout
 from account_app.models import User
 from ad_app.models import Ad, Type
 from django.contrib import messages
-from .forms import RegisterForm, LoginForm
+from .forms import RegisterForm, LoginForm, UserEditForm
 from account_app.mixins import CustomLoginRequiredMixin, OwnerRequiredMixin
 from ad_app.forms import AdForm
 from django.urls import reverse_lazy
@@ -121,3 +121,18 @@ class AdDeleteView(OwnerRequiredMixin, DeleteView):
     def get_success_url(self):
         messages.success(self.request, "آگهی با موفقیت حذف شد")
         return super().get_success_url()
+
+
+
+class UserEditView(CustomLoginRequiredMixin, UpdateView):
+    form_class = UserEditForm
+    model = User
+    template_name = "account_app/user_edit.html"
+    success_url = reverse_lazy("home_app:home")
+
+    def get_success_url(self):
+        messages.success(self.request, "پروفایل شما با موفقیت ویرایش شد")
+        return super().get_success_url()
+    
+    def get_object(self):
+        return self.request.user

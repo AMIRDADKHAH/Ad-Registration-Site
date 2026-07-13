@@ -94,3 +94,18 @@ class LoginForm(forms.Form):
 
         if user == None:
             raise ValidationError("نام کاربری یا گذرواژه اشتباه می باشد", code="wrong username or password")
+        
+
+
+class UserEditForm(forms.ModelForm):
+    class Meta:
+        model = User
+        fields = ("phone", "email")
+        widgets = {
+            "phone": forms.TextInput(attrs={
+                "class": "input-style"
+            }),
+            "email": forms.EmailInput(attrs={
+                "class": "input-style"
+            })
+        }

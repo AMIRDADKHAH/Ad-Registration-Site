@@ -1,0 +1,32 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fa">
+
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="{% static 'css/form_style.css' %}">
+    <title>ویرایش پروفایل</title>
+</head>
+
+<body dir="rtl">
+    <form action="" method="post" class="form-register" style="width: 520px;">
+        {% csrf_token %}
+        <h1>فرم ویرایش پروفایل</h1>
+
+        {% for error in form.non_field_errors %}
+            <p style="background-color: red; color: white; font-weight: bold;">{{ error }}</p>
+        {% endfor %}
+
+        <div class="input-div">
+            <label for="">{{ form.phone.label }}:</label>
+            {{ form.phone }}
+        </div>
+        <div class="input-div">
+            <label for="">{{ form.email.label }}:</label>
+            {{ form.email }}
+        </div>
+        <button type="submit">ویرایش</button>
+    </form>
+
+</body>
+</html>

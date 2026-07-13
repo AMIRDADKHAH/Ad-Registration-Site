@@ -61,7 +61,7 @@
             </button>
             {% if request.user.is_authenticated %}
                 <div class="hide-settings" id="hide-settings">
-                    <a href="my_ads.php"><span>ویرایش پروفایل</span></a>
+                    <a href="{% url 'account_app:user_edit' %}"><span>ویرایش پروفایل</span></a>
                     <a href="{% url 'account_app:my_ads' %}"><span>آگهی های من</span></a>
                     <a href="{% url 'account_app:logout' %}"><span>خروج از حساب</span></a>
                 </div>
