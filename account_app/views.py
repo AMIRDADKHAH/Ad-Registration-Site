@@ -1,10 +1,14 @@
-from django.shortcuts import render, redirect
-from django.views.generic import View
+from django.shortcuts import render, redirect, get_object_or_404
+from django.views.generic import View, ListView, UpdateView, DeleteView
 from django.contrib.auth.hashers import make_password
 from django.contrib.auth import authenticate, login, logout
 from account_app.models import User
+from ad_app.models import Ad, Type
 from django.contrib import messages
 from .forms import RegisterForm, LoginForm
+from account_app.mixins import CustomLoginRequiredMixin, OwnerRequiredMixin
+from ad_app.forms import AdForm
+from django.urls import reverse_lazy
 
 
 
@@ -61,3 +65,59 @@ class LoginUserView(View):
 def logoutview(request):
     logout(request)
     return redirect("home_app:home")
+
+
+
+class MyAdsView(CustomLoginRequiredMixin, ListView):
+    model = Ad
+    template_name = "account_app/my_ads.html"
+
+    def get_queryset(self):
+        user_id = self.request.user.id
+        return Ad.objects.filter(user=user_id).order_by('-updated')
+
+
+
+class AdUpdateView(OwnerRequiredMixin, UpdateView):
+    model = Ad
+    form_class = AdForm
+    template_name = "ad_app/ad_form.html"
+    pk_url_kwarg = "id"
+    success_url = reverse_lazy("account_app:my_ads")
+
+    def get_form_kwargs(self):
+        kwargs = super().get_form_kwargs()
+
+        type_obj = get_object_or_404(
+            Type,
+            category=self.object.category
+        )
+
+        kwargs["list_fields"] = type_obj.field_list.copy()
+
+        return kwargs
+    
+    
+    def form_valid(self, form):
+        messages.success(self.request, "آگهی با موفقیت ویرایش شد")
+
+        return super().form_valid(form)
+    
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+
+        context["text"] = "ویرایش آگهی"
+
+        return context
+    
+
+
+class AdDeleteView(OwnerRequiredMixin, DeleteView):
+    model = Ad
+    pk_url_kwarg = "id"
+    success_url = reverse_lazy("account_app:my_ads")
+
+    def get_success_url(self):
+        messages.success(self.request, "آگهی با موفقیت حذف شد")
+        return super().get_success_url()

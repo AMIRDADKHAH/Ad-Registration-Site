@@ -6,14 +6,22 @@
     <meta charset="UTF-8">
     <link rel="stylesheet" href="{% static 'css/ad_form_style.css' %}">
     <link rel="stylesheet" href="{% static 'css/select_category_style.css' %}">
-    <title>ثبت آگهی {{ sub_category.title }}</title>
+    {% if text %}
+        <title>{{ text }}</title>
+    {% else %}
+        <title>ثبت آگهی {{ sub_category.title }}</title>
+    {% endif %}
 </head>
 
 <form method="post" enctype="multipart/form-data" class="form-style">
     {% csrf_token %}
 
     <div style="display: flex; justify-content: center;margin-bottom: 20px;">
-        <h1>فرم ثبت آگهی {{ sub_category.title }}</h1>
+        {% if text %}
+            <h1>فرم {{ text }}</h1>
+        {% else %}
+            <h1>فرم ثبت آگهی {{ sub_category.title }}</h1>
+        {% endif %}
     </div>
 
     <input type="hidden" name="sub_category" value="{{ sub_category.id }}">
