@@ -234,3 +234,18 @@ class Type(models.Model):
 
     def __str__(self):
         return " --- ".join(c.title for c in self.category.all())
+    
+
+
+class Message(models.Model):
+    user = models.ForeignKey(User, on_delete=models.CASCADE, related_name="message", verbose_name="کاربر")
+    email = models.EmailField(verbose_name="ایمیل")
+    text = models.TextField(verbose_name="پیام")
+    created = models.DateTimeField(auto_now_add=True, verbose_name="زمان ارسال پیام")
+
+    class Meta:
+        verbose_name = "پیام"
+        verbose_name_plural = "پیام ها"
+
+    def __str__(self):
+        return f"{self.user.phone} -- {self.text[:30]}"

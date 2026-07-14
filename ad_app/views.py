@@ -1,11 +1,12 @@
 from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib import messages
 from django.http import HttpResponse
-from django.views.generic import ListView, View, DetailView
-from ad_app.models import Category, Type, Ad
-from .forms import AdForm
+from django.views.generic import ListView, View, DetailView, CreateView
+from ad_app.models import Category, Type, Ad, Message
+from .forms import AdForm, MessageForm
 from account_app.mixins import CustomLoginRequiredMixin
 from django.db.models import Q
+from django.urls import reverse_lazy
 
 
 
@@ -107,3 +108,16 @@ class AdDetailView(DetailView):
         context["field_list"] = ad.get_dynamic_fields(type_obj.field_list)
 
         return context
+    
+
+
+class MessageCreationView(CustomLoginRequiredMixin, CreateView):
+    form_class = MessageForm
+    model = Message
+    template_name = "ad_app/contact_us.html"
+    success_url = reverse_lazy("home_app:home")
+
+    def form_valid(self, form):
+        form.instance.user = self.request.user
+        messages.success(self.request, "پیام شما ارسال شد")
+        return super().form_valid(form)

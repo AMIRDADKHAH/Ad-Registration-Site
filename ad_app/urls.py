@@ -12,4 +12,5 @@ urlpatterns = [
     path("category/<int:sub_category_id>", views.CategoryView.as_view(), name="category"),
     path("search", views.SearchView.as_view(), name="search"),
     path("detail/<int:id>/<str:slug>", views.AdDetailView.as_view(), name="detail"),
+    path("contact-us", views.MessageCreationView.as_view(), name="contact_us"),
 ]

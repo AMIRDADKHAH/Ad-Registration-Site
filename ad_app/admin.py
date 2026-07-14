@@ -17,5 +17,13 @@ class AdAdmin(admin.ModelAdmin):
 
 
 
+@admin.register(models.Message)
+class MessageAdmin(admin.ModelAdmin):
+    list_display = ("user", "email", "created")
+    list_filter = ("created",)
+    search_fields = ("user", "email")
+
+
+
 admin.site.register(models.Type)
 admin.site.register(models.Color)

@@ -1,5 +1,5 @@
 from django import forms
-from ad_app.models import Ad
+from ad_app.models import Ad, Message
 
 
 
@@ -44,3 +44,18 @@ class AdForm(forms.ModelForm):
 
             else:
                 field.widget.attrs["class"] = "input-style"
+
+
+
+class MessageForm(forms.ModelForm):
+    class Meta:
+        model = Message
+        fields = ("email", "text")
+        widgets = {
+            "email": forms.EmailInput(attrs={
+                "class": "input-style"
+            }),
+            "text": forms.Textarea(attrs={
+                "class": "input-style body-input"
+            })
+        }

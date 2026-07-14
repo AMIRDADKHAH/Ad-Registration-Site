@@ -1,0 +1,28 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fa">
+
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="{% static 'css/form_style.css' %}">
+    <title>ارتباط با ما</title>
+</head>
+
+<body dir="rtl">
+    <form method="post" class="form-register" style="width: 520px;">
+        {% csrf_token %}
+        <h1>فرم ارتباط با ما</h1>
+
+        <div class="input-div">
+            <label for="">{{ form.email.label }}:</label>
+            {{ form.email }}
+        </div>
+        <div class="input-div">
+            <label for="" style="font-size: 25px;">{{ form.text.label }}:</label>
+            {{ form.text }}
+        </div>
+        <button type="submit">ارسال</button>
+    </form>
+
+</body>
+</html>
