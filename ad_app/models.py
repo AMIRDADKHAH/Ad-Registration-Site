@@ -33,6 +33,20 @@ class Color(models.Model):
 
 
 
+class Gens(models.Model):
+    title = models.CharField(max_length=100, verbose_name="عنوان")
+    created = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        verbose_name = "جنس"
+        verbose_name_plural = "جنس"
+
+    def __str__(self):
+        return self.title
+
+
+
+
 def ad_uploaded_path_file(instance, filename):
     return f"ads/{instance.uuid}/{filename}"
 
@@ -100,11 +114,6 @@ GENDER_CHOICES = [
     ('اسپرت', 'اسپرت'),
 ]
 
-GENS_CHOICES = [
-    ('پلاستیک', 'پلاستیک'),
-    ('چوب', 'چوب'),
-    ('پارچه', 'پارچه'),
-]
 
 class Ad(models.Model):
     slug = models.SlugField(null=True, blank=True)
@@ -140,7 +149,7 @@ class Ad(models.Model):
     bimeh = models.CharField(max_length=10, null=True, blank=True, choices=BIMEH_CHOICES, verbose_name="بیمه")
     status_military = models.CharField(max_length=50, null=True, blank=True, choices=STATUS_MILITARY_CHOICES, verbose_name="وضعیت سربازی")
     gender = models.CharField(max_length=30, null=True, blank=True, choices=GENDER_CHOICES, verbose_name="زنانه / مردانه")
-    gens = models.CharField(max_length=30, null=True, blank=True, choices=GENS_CHOICES, verbose_name="جنس")
+    gens = models.ForeignKey(Gens, on_delete=models.SET_NULL, null=True, blank=True, verbose_name="جنس")
     image1 = models.ImageField(verbose_name="عکس 1", upload_to=ad_uploaded_path_file)
     image2 = models.ImageField(verbose_name="عکس 2", null=True, blank=True, upload_to=ad_uploaded_path_file)
     image3 = models.ImageField(verbose_name="عکس 3", null=True, blank=True, upload_to=ad_uploaded_path_file)

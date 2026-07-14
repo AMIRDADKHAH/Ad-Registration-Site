@@ -27,3 +27,4 @@ class MessageAdmin(admin.ModelAdmin):
 
 admin.site.register(models.Type)
 admin.site.register(models.Color)
+admin.site.register(models.Gens)
