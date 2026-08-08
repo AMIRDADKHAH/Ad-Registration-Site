@@ -13,6 +13,9 @@ urlpatterns = [
     path("category/update/<int:id>", views.CategoryUpdateView.as_view(), name="category_update_api"),
     path("category/delete/<int:id>", views.CategoryDeleteView.as_view(), name="category_delete_api"),
 
+    # category form field url
+    path("category/form/<int:id>", views.CategoryFormView.as_view(), name="category_form_api"),
+
     # ad api url
     path("list", views.AdListView.as_view(), name="ad_list_api"),
 ]

@@ -1,5 +1,5 @@
 from rest_framework import serializers
-from ..models import Category, Ad, Color, Gens
+from ..models import Category, Ad, Color, Gens, Type
 from django.urls import reverse
 
 
@@ -40,3 +40,46 @@ class CategorySerializer(serializers.ModelSerializer):
         queryset = obj.category.all()
         ser = CategorySerializer(queryset, many=True)
         return ser.data
+
+
+
+class ChoiceSerializer(serializers.Serializer):
+    id = serializers.BigIntegerField()
+    title = serializers.CharField()
+
+
+class TypeSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Type
+        fields = ("field_list",)
+
+    def to_representation(self, instance):
+        data = super().to_representation(instance)
+
+        result = []
+
+        for field_name in data.get("field_list"):
+            field = Ad._meta.get_field(field_name)
+
+            item = {
+                "name": field.name,
+                "type": field.get_internal_type(),
+                "required": not field.null,
+            }
+
+            if field.choices:
+                item["type"] = "choice"
+                item["choices"] = [
+                    {
+                        "value": value
+                    }
+                    for value, label in field.choices
+                ]
+            elif item["type"] == "ForeignKey":
+                related_model = field.remote_field.model
+                ser = ChoiceSerializer(related_model.objects.all(), many=True)
+                item["choices"] = ser.data
+
+            result.append(item)
+
+        return {"fields": result}
