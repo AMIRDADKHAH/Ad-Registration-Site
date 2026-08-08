@@ -12,4 +12,7 @@ urlpatterns = [
     path("category/create", views.CategoryCreateView.as_view(), name="category_create_api"),
     path("category/update/<int:id>", views.CategoryUpdateView.as_view(), name="category_update_api"),
     path("category/delete/<int:id>", views.CategoryDeleteView.as_view(), name="category_delete_api"),
+
+    # ad api url
+    path("list", views.AdListView.as_view(), name="ad_list_api"),
 ]

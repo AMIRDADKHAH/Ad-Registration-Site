@@ -1,6 +1,29 @@
 from rest_framework import serializers
-from ..models import Category
+from ..models import Category, Ad, Color, Gens
+from django.urls import reverse
 
+
+
+class AdSerializer(serializers.ModelSerializer):
+    color = serializers.PrimaryKeyRelatedField(queryset=Color.objects.all(), write_only=True)
+    gens_title = serializers.SlugRelatedField(source="gens", slug_field="title", read_only=True)
+
+    color_title = serializers.SlugRelatedField(source="color", slug_field="title", read_only=True)
+    gens = serializers.PrimaryKeyRelatedField(queryset=Gens.objects.all(), write_only=True)
+
+
+    class Meta:
+        model = Ad
+        exclude = ("uuid", "slug", "user", "category", "created", "updated")
+
+    def to_representation(self, instance):
+        data = super().to_representation(instance)
+
+        return {
+            key: value
+            for key, value in data.items()
+            if value not in [None, ""]
+        }
 
 
 

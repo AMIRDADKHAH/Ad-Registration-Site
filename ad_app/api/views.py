@@ -1,13 +1,13 @@
 from rest_framework.views import APIView
 from rest_framework.request import Request
 from rest_framework.response import Response
-from ..models import Category
-from .serializers import CategorySerializer
+from ..models import Category, Ad
+from .serializers import CategorySerializer, AdSerializer
 from rest_framework import status
 from django.shortcuts import get_object_or_404
 
 
-
+# Start Category Views
 class CategoryListView(APIView):
     def get(self, request:Request) -> Response:
         queryset = Category.objects.filter(parent__isnull=True)
@@ -55,3 +55,14 @@ class CategoryDeleteView(APIView):
         query.delete()
 
         return Response("Category deleted.", status=status.HTTP_200_OK)
+# End Category Views
+
+
+
+# Start Ad Category Views
+class AdListView(APIView):
+    def get(self, request:Request) -> Response:
+            queryset = Ad.objects.all()
+            ser = AdSerializer(queryset, many=True)
+    
+            return Response(ser.data, status=status.HTTP_200_OK)
