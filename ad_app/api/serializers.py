@@ -5,18 +5,15 @@ from ..models import Category
 
 
 class CategorySerializer(serializers.ModelSerializer):
-    parent = serializers.BigIntegerField(write_only=True, required=False)
-    parent_id = serializers.SerializerMethodField()
-
+    parent = serializers.PrimaryKeyRelatedField(queryset=Category.objects.all(), required=False, allow_null=True)
+    parent_list = serializers.SerializerMethodField()
+    
     class Meta:
         model = Category
-        fields = ("parent", "parent_id" , "title")
+        fields = ("id", "parent", "title", "parent_list")
+        read_only_fields = ["id"]
 
-    def get_parent_id(self, obj):
-        if obj.parent:
-            return {
-                "id": obj.id,
-                "title": obj.parent.title
-            }
-        else:
-            return ""
+    def get_parent_list(self, obj):
+        queryset = obj.category.all()
+        ser = CategorySerializer(queryset, many=True)
+        return ser.data

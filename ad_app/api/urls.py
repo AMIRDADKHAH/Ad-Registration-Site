@@ -6,5 +6,10 @@ app_name = "ad_app_api"
 
 
 urlpatterns = [
+    # category api url
     path("category/list", views.CategoryListView.as_view(), name="category_list_api"),
+    path("category/detail/<int:id>", views.CategoryDetailView.as_view(), name="category_detail_api"),
+    path("category/create", views.CategoryCreateView.as_view(), name="category_create_api"),
+    path("category/update/<int:id>", views.CategoryUpdateView.as_view(), name="category_update_api"),
+    path("category/delete/<int:id>", views.CategoryDeleteView.as_view(), name="category_delete_api"),
 ]
