@@ -28,6 +28,9 @@ urlpatterns = [
     path('', include("home_app.urls")),
     path('', include("account_app.urls")),
     path('ad/', include("ad_app.urls")),
+
+    # api urls
+    path('api/v1/ad/', include("ad_app.api.urls")),
 ]
 
 
