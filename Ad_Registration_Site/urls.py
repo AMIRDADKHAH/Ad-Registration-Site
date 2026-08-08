@@ -31,6 +31,7 @@ urlpatterns = [
 
     # api urls
     path('api/v1/ad/', include("ad_app.api.urls")),
+    path('api/v1/account/', include("account_app.api.urls")),
 ]
 
 
