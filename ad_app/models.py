@@ -216,9 +216,9 @@ class Ad(models.Model):
     def __str__(self):
         return f"{self.title} -- {self.body[:30]}"
     
-    def save(self):
+    def save(self, *args, **kwargs):
         self.slug = slugify(self.title, allow_unicode=True)
-        return super().save()
+        return super().save(*args, **kwargs)
 
 
 

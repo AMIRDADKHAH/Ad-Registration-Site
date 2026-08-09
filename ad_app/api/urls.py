@@ -18,4 +18,8 @@ urlpatterns = [
 
     # ad api url
     path("list", views.AdListView.as_view(), name="ad_list_api"),
+    path("detail/<int:id>/<str:slug>", views.AdDetailView.as_view(), name="ad_detail_api"),
+    path("create", views.AdCreateView.as_view(), name="ad_create_api"),
+    path("update/<int:id>", views.AdUpdateView.as_view(), name="ad_update_api"),
+    path("delete/<int:id>", views.AdDeleteView.as_view(), name="ad_delete_api"),
 ]

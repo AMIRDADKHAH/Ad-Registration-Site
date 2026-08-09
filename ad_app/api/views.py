@@ -5,6 +5,8 @@ from ..models import Category, Ad, Type
 from .serializers import CategorySerializer, AdSerializer, TypeSerializer
 from rest_framework import status
 from django.shortcuts import get_object_or_404
+from rest_framework.permissions import IsAuthenticated
+from .permissions import IsOwnerPermission
 
 
 # Start Category Views
@@ -33,7 +35,7 @@ class CategoryCreateView(APIView):
             ser.save()
             return Response("Category created.", status=status.HTTP_201_CREATED)
 
-        return Response(ser.errors)
+        return Response(ser.errors, status=status.HTTP_400_BAD_REQUEST)
 
 
 
@@ -45,7 +47,7 @@ class CategoryUpdateView(APIView):
             ser.save()
             return Response("Category updated.", status=status.HTTP_201_CREATED)
 
-        return Response(ser.errors)
+        return Response(ser.errors, status=status.HTTP_400_BAD_REQUEST)
 
 
 
@@ -61,7 +63,7 @@ class CategoryDeleteView(APIView):
 # Start Category Form Fields View
 class CategoryFormView(APIView):
     def get(self, request:Request, id:int) -> Response:
-        queryset = get_object_or_404(Type, id=id)
+        queryset = get_object_or_404(Type, category=id)
         ser = TypeSerializer(queryset)
 
         return Response(ser.data, status=status.HTTP_200_OK)
@@ -74,3 +76,46 @@ class AdListView(APIView):
         queryset = Ad.objects.all()
         ser = AdSerializer(queryset, many=True)
         return Response(ser.data, status=status.HTTP_200_OK)
+
+
+class AdDetailView(APIView):
+    def get(self, request:Request, id:int, slug:str) -> Response:
+        queryset = get_object_or_404(Ad, id=id, slug=slug)
+        ser = AdSerializer(queryset)
+
+        return Response(ser.data, status=status.HTTP_200_OK)
+
+
+class AdCreateView(APIView):
+    permission_classes = [IsAuthenticated]
+    def post(self, request:Request) -> Response:
+        ser = AdSerializer(data=request.data)
+        if ser.is_valid():
+            ser.validated_data["user"] = request.user
+            ser.save()
+            return Response("Ad created.", status=status.HTTP_201_CREATED)
+
+        return Response(ser.errors, status=status.HTTP_400_BAD_REQUEST)
+
+
+class AdUpdateView(APIView):
+    permission_classes = [IsAuthenticated, IsOwnerPermission]
+    def put(self, request:Request, id:int) -> Response:
+        ad = get_object_or_404(Ad, id=id)
+        self.check_object_permissions(request, ad)
+        ser = AdSerializer(ad, data=request.data, partial=True)
+        if ser.is_valid():
+            ser.save()
+            return Response("Ad updated.", status=status.HTTP_200_OK)
+
+        return Response(ser.errors, status=status.HTTP_400_BAD_REQUEST)
+
+
+class AdDeleteView(APIView):
+    permission_classes = [IsAuthenticated, IsOwnerPermission]
+    def delete(self, request:Request, id:int) -> Response:
+        ad = get_object_or_404(Ad, id=id)
+        self.check_object_permissions(request, ad)
+        ad.delete()
+
+        return Response("Ad deleted.", status=status.HTTP_200_OK)

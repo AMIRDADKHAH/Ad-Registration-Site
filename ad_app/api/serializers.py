@@ -1,20 +1,27 @@
 from rest_framework import serializers
 from ..models import Category, Ad, Color, Gens, Type
+from account_app.models import User
 from django.urls import reverse
 
 
 
 class AdSerializer(serializers.ModelSerializer):
+    url = serializers.SerializerMethodField()
+    user = serializers.PrimaryKeyRelatedField(queryset=User.objects.all(), write_only=True, required=False)
+    category = serializers.PrimaryKeyRelatedField(queryset=Category.objects.all(), write_only=True)
+
     color = serializers.PrimaryKeyRelatedField(queryset=Color.objects.all(), write_only=True)
-    gens_title = serializers.SlugRelatedField(source="gens", slug_field="title", read_only=True)
-
     color_title = serializers.SlugRelatedField(source="color", slug_field="title", read_only=True)
-    gens = serializers.PrimaryKeyRelatedField(queryset=Gens.objects.all(), write_only=True)
 
+    gens = serializers.PrimaryKeyRelatedField(queryset=Gens.objects.all(), write_only=True)
+    gens_title = serializers.SlugRelatedField(source="gens", slug_field="title", read_only=True)
 
     class Meta:
         model = Ad
-        exclude = ("uuid", "slug", "user", "category", "created", "updated")
+        exclude = ("uuid", "slug", "created", "updated")
+
+    def get_url(self, obj):
+        return reverse("ad_app_api:ad_detail_api", kwargs={"id": obj.id, "slug": obj.slug})
 
     def to_representation(self, instance):
         data = super().to_representation(instance)
@@ -56,9 +63,12 @@ class TypeSerializer(serializers.ModelSerializer):
     def to_representation(self, instance):
         data = super().to_representation(instance)
 
+        fields = ["title", "body", "address", "image1", "image2", "image3"]
+        fields.extend(data.get("field_list"))
+
         result = []
 
-        for field_name in data.get("field_list"):
+        for field_name in fields:
             field = Ad._meta.get_field(field_name)
 
             item = {
