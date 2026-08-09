@@ -7,6 +7,7 @@ from rest_framework import status
 from django.shortcuts import get_object_or_404
 from rest_framework.permissions import IsAuthenticated
 from .permissions import IsOwnerPermission
+from django.db.models import Q
 
 
 # Start Category Views
@@ -119,4 +120,15 @@ class AdDeleteView(APIView):
         ad.delete()
 
         return Response("Ad deleted.", status=status.HTTP_200_OK)
+
+
+class AdSearchView(APIView):
+    def get(self, request:Request) -> Response:
+            q = request.GET.get("q")
+            if not q:
+                return Response("You don't have any key for search")
+            
+            queryset = Ad.objects.filter(Q(title__icontains=q) | Q(body__icontains=q))
+            ser = AdSerializer(queryset, many=True)
+            return Response(ser.data, status=status.HTTP_200_OK)
 # End Ad Views

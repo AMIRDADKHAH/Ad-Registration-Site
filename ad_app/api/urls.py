@@ -22,4 +22,5 @@ urlpatterns = [
     path("create", views.AdCreateView.as_view(), name="ad_create_api"),
     path("update/<int:id>", views.AdUpdateView.as_view(), name="ad_update_api"),
     path("delete/<int:id>", views.AdDeleteView.as_view(), name="ad_delete_api"),
+    path("search", views.AdSearchView.as_view(), name="ad_search_api"),
 ]
