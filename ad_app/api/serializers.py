@@ -49,6 +49,13 @@ class CategorySerializer(serializers.ModelSerializer):
         return ser.data
 
 
+class SubCategorySerializer(serializers.ModelSerializer):
+    ads = AdSerializer(many=True)
+    class Meta:
+        model = Category
+        fields = ("id", "parent", "title", "ads")
+
+
 
 class ChoiceSerializer(serializers.Serializer):
     id = serializers.BigIntegerField()
