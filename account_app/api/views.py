@@ -41,3 +41,17 @@ class UserProfileView(APIView):
         obj.delete()
 
         return Response("User deleted", status=status.HTTP_200_OK)
+
+
+class UserListView(APIView):
+    def get(self, request: Request) -> Response:
+        queryset = User.objects.all()
+        ser = UserSerializer(queryset, many=True)
+        return Response(ser.data, status=status.HTTP_200_OK)
+
+
+class UserDetailView(APIView):
+    def get(self, request: Request, id:int) -> Response:
+        queryset = get_object_or_404(User, id=id)
+        ser = UserSerializer(queryset)
+        return Response(ser.data, status=status.HTTP_200_OK)

@@ -1,14 +1,16 @@
 from rest_framework import serializers
 from account_app.models import User
+from ad_app.api.serializers import AdSerializer
 
 
 
 class UserSerializer(serializers.ModelSerializer):
+    ads = AdSerializer(many=True)
     password = serializers.CharField(write_only=True)
 
     class Meta:
         model = User
-        fields = ('phone', "password", "email")
+        fields = ('phone', "password", "email", "ads")
 
     def create(self, validated_data):
         return User.objects.create_user(**validated_data)
