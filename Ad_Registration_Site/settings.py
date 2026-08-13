@@ -44,6 +44,9 @@ INSTALLED_APPS = [
     # rest_framework
     "rest_framework",
 
+    # drf_spectacular 
+    "drf_spectacular",
+
     # django-cleanup
     'django_cleanup.apps.CleanupConfig',
 
@@ -150,6 +153,13 @@ AUTHENTICATION_BACKENDS = [
 
 
 REST_FRAMEWORK = {
+    'DEFAULT_RENDERER_CLASSES': [
+        'rest_framework.renderers.JSONRenderer',
+        'rest_framework.renderers.BrowsableAPIRenderer',
+    ],
+    
+    'DEFAULT_SCHEMA_CLASS': 'drf_spectacular.openapi.AutoSchema',
+
     'DEFAULT_AUTHENTICATION_CLASSES': (
 
         'rest_framework_simplejwt.authentication.JWTAuthentication',
@@ -159,4 +169,14 @@ REST_FRAMEWORK = {
 SIMPLE_JWT = {
     'ACCESS_TOKEN_LIFETIME': timedelta(days=7),
     'REFRESH_TOKEN_LIFETIME': timedelta(days=14),
+}
+
+
+# drf spectacular
+SPECTACULAR_SETTINGS = {
+    "TITLE": "Ad Registration API",
+    "DESCRIPTION": "Ad API",
+    "VERSION": "1.0.0",
+    "SERVE_INCLUDE_SCHEMA": False,
+    "COMPONENT_SPLIT_REQUEST": True,
 }
