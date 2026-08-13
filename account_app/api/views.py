@@ -9,6 +9,7 @@ from django.shortcuts import get_object_or_404
 
 
 class UserCreateView(APIView):
+    serializer_class = UserSerializer
     def post(self, request: Request) -> Response:
         ser = UserSerializer(data=request.data)
         if ser.is_valid():

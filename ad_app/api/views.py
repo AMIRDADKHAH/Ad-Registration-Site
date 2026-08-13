@@ -8,6 +8,8 @@ from django.shortcuts import get_object_or_404
 from rest_framework.permissions import IsAuthenticated
 from .permissions import IsOwnerPermission
 from django.db.models import Q
+from rest_framework.parsers import MultiPartParser
+from drf_spectacular.utils import extend_schema, OpenApiParameter
 
 
 # Start Category Views
@@ -30,6 +32,7 @@ class CategoryDetailView(APIView):
 
 
 class CategoryCreateView(APIView):
+    serializer_class = CategorySerializer
     def post(self, request:Request) -> Response:
         ser = CategorySerializer(data=request.data)
         if ser.is_valid():
@@ -41,6 +44,7 @@ class CategoryCreateView(APIView):
 
 
 class CategoryUpdateView(APIView):
+    serializer_class = CategorySerializer
     def put(self, request:Request, id:int) -> Response:
         category = get_object_or_404(Category, id=id)
         ser = CategorySerializer(category, data=request.data, partial=True)
@@ -88,6 +92,8 @@ class AdDetailView(APIView):
 
 
 class AdCreateView(APIView):
+    serializer_class = AdSerializer
+    parser_classes = (MultiPartParser,)
     permission_classes = [IsAuthenticated]
     def post(self, request:Request) -> Response:
         ser = AdSerializer(data=request.data)
@@ -100,6 +106,8 @@ class AdCreateView(APIView):
 
 
 class AdUpdateView(APIView):
+    serializer_class = AdSerializer
+    parser_classes = (MultiPartParser,)
     permission_classes = [IsAuthenticated, IsOwnerPermission]
     def put(self, request:Request, id:int) -> Response:
         ad = get_object_or_404(Ad, id=id)
@@ -123,6 +131,17 @@ class AdDeleteView(APIView):
 
 
 class AdSearchView(APIView):
+    @extend_schema(
+        parameters=[
+            OpenApiParameter(
+                name="q",
+                description="Search query",
+                required=True,
+                type=str,
+            )
+        ]
+    )
+    
     def get(self, request:Request) -> Response:
             q = request.GET.get("q")
             if not q:

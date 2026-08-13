@@ -5,7 +5,7 @@ from ad_app.api.serializers import AdSerializer
 
 
 class UserSerializer(serializers.ModelSerializer):
-    ads = AdSerializer(many=True)
+    ads = AdSerializer(many=True, read_only=True)
     password = serializers.CharField(write_only=True)
 
     class Meta:

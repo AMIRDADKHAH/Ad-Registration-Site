@@ -7,18 +7,20 @@ from django.urls import reverse
 
 class AdSerializer(serializers.ModelSerializer):
     url = serializers.SerializerMethodField()
-    user = serializers.PrimaryKeyRelatedField(queryset=User.objects.all(), write_only=True, required=False)
     category = serializers.PrimaryKeyRelatedField(queryset=Category.objects.all(), write_only=True)
 
-    color = serializers.PrimaryKeyRelatedField(queryset=Color.objects.all(), write_only=True)
+    color = serializers.PrimaryKeyRelatedField(queryset=Color.objects.all(), write_only=True, required=False)
     color_title = serializers.SlugRelatedField(source="color", slug_field="title", read_only=True)
 
-    gens = serializers.PrimaryKeyRelatedField(queryset=Gens.objects.all(), write_only=True)
+    gens = serializers.PrimaryKeyRelatedField(queryset=Gens.objects.all(), write_only=True, required=False)
     gens_title = serializers.SlugRelatedField(source="gens", slug_field="title", read_only=True)
 
     class Meta:
         model = Ad
-        exclude = ("uuid", "slug", "created", "updated")
+        exclude = ("uuid", "slug", "created", "updated", "user")
+        extra_kwargs = {
+            "image1": {"required": False},
+            }
 
     def get_url(self, obj):
         return reverse("ad_app_api:ad_detail_api", kwargs={"id": obj.id, "slug": obj.slug})
